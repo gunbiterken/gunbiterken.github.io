@@ -1,0 +1,17 @@
+home: Ana sayfa
+tags: Etiketler
+toc: İçindekiler
+share: Paylaş
+pagination: Sayfalar
+pagination-arrow: Sayfa değiştir
+previous: Önceki
+next: Sonraki
+menu-open: Menüyü aç
+menu-close: Menüyü kapat
+theme-switcher: Karanlık modu aç veya kapat
+search_input_placeholder: Günlükte ara...
+search_no_results: "Sonuç bulunamadı:"
+search_initial_message: Aramak için bir şeyler yaz.
+search_navigate: gezin
+search_select: aç
+search_close: kapat

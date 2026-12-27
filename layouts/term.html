@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <div class="diary">
+    {{ partial "page-header.html" . }}
+    {{ partial "entry-rows.html" .Pages.ByDate.Reverse }}
+  </div>
+{{ end }}

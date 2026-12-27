@@ -1,0 +1,180 @@
+/* Diary styles. Colors come from data/theme.json. */
+:root {
+  --ink: var(--color-text-dark);
+  --ink-soft: var(--color-text-light);
+  --line: var(--color-border);
+}
+.dark {
+  --ink: var(--color-darkmode-text-dark);
+  --ink-soft: var(--color-darkmode-text-light);
+  --line: var(--color-darkmode-border);
+}
+
+.diary {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 3rem 1rem 5rem;
+}
+.header .navbar {
+  max-width: 44rem !important;
+  padding-inline: 1rem !important;
+}
+.diary-empty {
+  color: var(--ink-soft);
+}
+
+/* Page heading */
+.page-head {
+  margin-bottom: 2.5rem;
+}
+.page-head h1 {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  text-wrap: balance;
+}
+.page-head p,
+.page-head time {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+/* Entry text: quieter headings and quotes than the theme's */
+.diary .content h2 {
+  font-size: 1.5rem;
+}
+.diary .content h3 {
+  font-size: 1.25rem;
+}
+.diary .content blockquote {
+  padding: 0 0 0 1.25rem;
+  border: 0;
+  border-left: 3px solid var(--line);
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 1.125rem;
+}
+
+/* Entries on the home page */
+.entry + .entry {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.entry-date {
+  color: var(--ink-soft);
+}
+.entry-title {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.75rem;
+}
+.entry-title a:hover,
+.rows a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.entry-more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Archive */
+.month + .month {
+  margin-top: 2.5rem;
+}
+.month h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.rows time {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.rows a {
+  color: var(--ink);
+}
+
+/* Tags and previous / next day */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2.5rem;
+}
+.tags a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.around {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.around a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.around span {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.around .newer {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Footer */
+.site-foot {
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.site-foot .diary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+}
+.site-foot ul {
+  display: flex;
+  gap: 1.25rem;
+}
+.site-foot a:hover {
+  color: var(--ink);
+}
+
+/* Page numbers on the home page */
+.entry ~ nav {
+  margin-top: 3.5rem;
+}
+
+/* List text follows the body size on phones too */
+.diary .content li {
+  font-size: 1rem;
+}
+
+/* Search: there is only one section and no categories, so hide both labels */
+.search-result-group-title,
+.search-result-item-taxonomies > div:first-child:not(:only-child) {
+  display: none;
+}
+.search-result-info {
+  display: none;
+}

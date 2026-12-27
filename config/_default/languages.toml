@@ -1,0 +1,5 @@
+[tr]
+label = "Türkçe"
+locale = "tr-TR"
+contentDir = "content"
+weight = 1

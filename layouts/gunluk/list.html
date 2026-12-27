@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <div class="diary">
+    {{ partial "page-header.html" . }}
+    {{ range .RegularPages.GroupByDate "January 2006" }}
+      <section class="month">
+        <h2>{{ time.Format "January 2006" (index .Pages 0).Date }}</h2>
+        {{ partial "entry-rows.html" .Pages }}
+      </section>
+    {{ else }}
+      <p class="diary-empty">Henüz yazı yok.</p>
+    {{ end }}
+  </div>
+{{ end }}

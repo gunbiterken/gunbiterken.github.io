@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <article class="diary">
+    {{ $date := time.Format "2 January 2006" .Date }}
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">
+        {{- if eq .Title $date }}{{ time.Format "Monday" .Date }}{{ else }}{{ time.Format "2 January 2006, Monday" .Date }}{{ end -}}
+      </time>
+    </header>
+    <div class="content">
+      {{ .Content }}
+    </div>
+    {{ with .GetTerms "tags" }}
+      <ul class="tags" aria-label="Etiketler">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+    {{ end }}
+    {{ if or .PrevInSection .NextInSection }}
+      <nav class="around" aria-label="Diğer günler">
+        {{ with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><span>Önceki</span>{{ .Title }}</a>{{ end }}
+        {{ with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><span>Sonraki</span>{{ .Title }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}

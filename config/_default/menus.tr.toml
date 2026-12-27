@@ -1,0 +1,19 @@
+[[main]]
+name = "Günlük"
+url = "/gunluk/"
+weight = 1
+
+[[main]]
+name = "Hakkında"
+url = "/hakkinda/"
+weight = 2
+
+[[footer]]
+name = "Etiketler"
+url = "/tags/"
+weight = 1
+
+[[footer]]
+name = "RSS"
+url = "/gunluk/index.xml"
+weight = 2

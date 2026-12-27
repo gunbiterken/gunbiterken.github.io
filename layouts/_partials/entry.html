@@ -1,0 +1,14 @@
+{{/* One diary entry in a list: date, title, excerpt. */}}
+{{ $date := time.Format "2 January 2006" .Date }}
+<article class="entry">
+  {{ if ne .Title $date }}
+    <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format "2 January 2006, Monday" .Date }}</time>
+  {{ else }}
+    <span class="entry-date">{{ time.Format "Monday" .Date }}</span>
+  {{ end }}
+  <h2 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify }}</p>
+  {{ if .Truncated }}
+    <a class="entry-more" href="{{ .RelPermalink }}" aria-label="Devamını oku: {{ .Title }}">Devamını oku</a>
+  {{ end }}
+</article>

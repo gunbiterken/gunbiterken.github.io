@@ -1,0 +1,10 @@
+<footer class="site-foot">
+  <div class="diary">
+    <p>{{ site.Params.copyright | markdownify }}</p>
+    <ul>
+      {{ range site.Menus.footer }}
+        <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</footer>

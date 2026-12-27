@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <div class="diary">
+    <header class="page-head"><h1>{{ T .Data.Plural | default .Title }}</h1></header>
+    {{ with .Data.Terms.Alphabetical }}
+      <ul class="tags">
+        {{ range . }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ end }}
+      </ul>
+    {{ else }}
+      <p class="diary-empty">Henüz etiket yok.</p>
+    {{ end }}
+  </div>
+{{ end }}
