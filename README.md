@@ -37,9 +37,9 @@ Bitmemiş bir yazıya `draft: true` satırını eklersen sitede çıkmaz. Repo h
 
 Ondalık için nokta kullan. Son satır dışında her satırın sonunda virgül olmalı.
 
-## Spor, Satranç, Hollandaca
+## Spor, Satranç, Hollandaca, Yapay Zeka
 
-O gün kaç saat yaptığını sayfanın dosyasına ekle: `data/spor.json`, `data/satranc.json` veya `data/hollandaca.json`. Örnek satır: `"2026-12-28": 1.5`. Biçim kilo dosyasıyla aynıdır.
+O gün kaç saat yaptığını sayfanın dosyasına ekle: `data/spor.json`, `data/satranc.json`, `data/hollandaca.json` veya `data/yapay-zeka.json`. Örnek satır: `"2026-12-28": 1.5`. Biçim kilo dosyasıyla aynıdır.
 
 İlk grafik ayın günlerini, ikincisi yılın aylarını gösterir; oklarla önceki ay ve yıllara geçilir.
 

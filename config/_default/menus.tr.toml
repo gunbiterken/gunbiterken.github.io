@@ -32,6 +32,12 @@ url = "/hollandaca/"
 weight = 4
 
 [[main]]
+parent = "Durum"
+name = "Yapay Zeka"
+url = "/yapay-zeka/"
+weight = 5
+
+[[main]]
 name = "Hakkında"
 url = "/hakkinda/"
 weight = 3
