@@ -1,6 +1,6 @@
 ---
 title: "Hakkında"
-description: "Bu günlük hakkında."
+description: "Bu site hakkında."
 ---
 
-Burası her gün bir şeyler yazdığım günlüğüm.
+Bir takım yazılar.

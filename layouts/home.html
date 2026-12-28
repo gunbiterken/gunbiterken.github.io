@@ -1,7 +1,7 @@
 {{ define "main" }}
   <div class="diary">
     <h1 class="sr-only">{{ site.Title }}</h1>
-    {{ $entries := where site.RegularPages "Section" "gunluk" }}
+    {{ $entries := where site.RegularPages "Section" "yazilar" }}
     {{ $paginator := .Paginate $entries.ByDate.Reverse }}
     {{ range $paginator.Pages }}
       {{ partial "entry.html" . }}

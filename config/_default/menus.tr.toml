@@ -1,6 +1,6 @@
 [[main]]
-name = "Günlük"
-url = "/gunluk/"
+name = "Yazılar"
+url = "/yazilar/"
 weight = 1
 
 [[main]]
@@ -15,5 +15,5 @@ weight = 1
 
 [[footer]]
 name = "RSS"
-url = "/gunluk/index.xml"
+url = "/yazilar/index.xml"
 weight = 2
