@@ -4,9 +4,37 @@ url = "/yazilar/"
 weight = 1
 
 [[main]]
+name = "Durum"
+weight = 2
+
+[[main]]
+parent = "Durum"
+name = "Kilo"
+url = "/kilo/"
+weight = 1
+
+[[main]]
+parent = "Durum"
+name = "Spor"
+url = "/spor/"
+weight = 2
+
+[[main]]
+parent = "Durum"
+name = "Satranç"
+url = "/satranc/"
+weight = 3
+
+[[main]]
+parent = "Durum"
+name = "Hollandaca"
+url = "/hollandaca/"
+weight = 4
+
+[[main]]
 name = "Hakkında"
 url = "/hakkinda/"
-weight = 2
+weight = 3
 
 [[footer]]
 name = "Etiketler"

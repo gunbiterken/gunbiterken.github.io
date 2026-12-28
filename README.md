@@ -24,6 +24,27 @@ Bugün...
 
 Bitmemiş bir yazıya `draft: true` satırını eklersen sitede çıkmaz. Repo herkese açıksa dosyanın kendisi GitHub'da yine görünür.
 
+## Kilo
+
+`data/kilo.json` dosyasına her gün bir satır ekle. Grafik `/kilo/` sayfasında kendiliğinden güncellenir.
+
+```json
+{
+  "2026-12-28": 78.4,
+  "2026-12-29": 78.1
+}
+```
+
+Ondalık için nokta kullan. Son satır dışında her satırın sonunda virgül olmalı.
+
+## Spor, Satranç, Hollandaca
+
+O gün kaç saat yaptığını sayfanın dosyasına ekle: `data/spor.json`, `data/satranc.json` veya `data/hollandaca.json`. Örnek satır: `"2026-12-28": 1.5`. Biçim kilo dosyasıyla aynıdır.
+
+İlk grafik ayın günlerini, ikincisi yılın aylarını gösterir; oklarla önceki ay ve yıllara geçilir.
+
+Aynı grafikle yeni bir sayfa için `content/` içindeki dosyanın başına `layout: "saat"` ve `veri: "dosya-adi"` yaz, sonra `data/dosya-adi.json` dosyasını oluştur.
+
 ## Önizleme
 
 ```bash

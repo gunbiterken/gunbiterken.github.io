@@ -178,3 +178,143 @@
 .search-result-info {
   display: none;
 }
+
+/* Chart pages: weight and study hours */
+:root {
+  --chart-line: #257de0;
+}
+.dark {
+  --chart-line: #338ced;
+}
+.chart-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  margin-bottom: 2rem;
+}
+.chart-stats dt {
+  color: var(--ink-soft);
+}
+.chart-stats dd {
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+.chart-box {
+  position: relative;
+  min-height: 300px;
+}
+.chart-box svg {
+  display: block;
+  touch-action: pan-y;
+}
+.chart-box text {
+  fill: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-box .grid {
+  stroke: var(--line);
+}
+.chart-box .cross {
+  stroke: var(--ink-soft);
+}
+.chart-box .line {
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-box .dot {
+  fill: var(--chart-line);
+  stroke: var(--color-body);
+  stroke-width: 2;
+}
+.dark .chart-box .dot {
+  stroke: var(--color-darkmode-body);
+}
+.chart-tip {
+  position: absolute;
+  top: 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--color-body);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dark .chart-tip {
+  background: var(--color-darkmode-body);
+}
+.chart-tip strong {
+  display: block;
+  color: var(--ink);
+}
+.chart-tip span {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+.chart-table {
+  margin-top: 2rem;
+}
+.chart-table summary {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.chart-table table {
+  width: 100%;
+  margin-top: 1rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.chart-table :is(th, td) {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.chart-table :is(th, td):last-child {
+  text-align: right;
+}
+.chart-box .bar {
+  fill: var(--chart-line);
+}
+.chart-box .bar.dim {
+  opacity: 0.45;
+}
+
+/* Month and year charts on the hours pages */
+.period + .period {
+  margin-top: 3rem;
+}
+.period .chart-box {
+  min-height: 260px;
+}
+.period-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.period-head h2 {
+  flex: 1;
+  font-size: 1.25rem;
+}
+.period-sum {
+  margin-left: 0.5rem;
+  color: var(--ink-soft);
+  font-family: var(--font-primary);
+  font-weight: 400;
+}
+.period-head button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.period-head button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

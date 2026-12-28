@@ -1,0 +1,53 @@
+{{ define "main" }}
+  {{/* data/kilo.json: { "2026-12-28": 78.4, ... } */}}
+  {{ $data := hugo.Data.kilo | default dict }}
+  {{ $rows := slice }}
+  {{ range $day, $kg := $data }}
+    {{ if not (findRE `^\d{4}-\d{2}-\d{2}$` $day) }}
+      {{ errorf "data/kilo.json: tarih YYYY-AA-GG biçiminde olmalı, %q yazılmış" $day }}
+    {{ else if not (in (slice "float64" "int" "int64") (printf "%T" $kg)) }}
+      {{ errorf "data/kilo.json: %s için kilo tırnaksız ve noktalı yazılmalı, örneğin 78.4" $day }}
+    {{ else }}
+      {{ $rows = $rows | append (dict "day" $day "kg" $kg) }}
+    {{ end }}
+  {{ end }}
+  {{ $rows = sort $rows "day" }}
+  <div class="diary">
+    {{ partial "page-header.html" . }}
+    {{ with $rows }}
+      {{ $first := index . 0 }}
+      {{ $last := index . (sub (len .) 1) }}
+      <dl class="chart-stats">
+        <div>
+          <dt>{{ time.Format "2 January 2006" $last.day }}</dt>
+          <dd>{{ lang.FormatNumber 1 $last.kg }} kg</dd>
+        </div>
+        {{ if gt (len .) 1 }}
+          {{ $diff := math.Round (mul (sub $last.kg $first.kg) 10) | mul 0.1 }}
+          <div>
+            <dt>{{ time.Format "2 January 2006" $first.day }} gününden beri</dt>
+            <dd>{{ if gt $diff 0.0 }}+{{ else if lt $diff 0.0 }}−{{ end }}{{ lang.FormatNumber 1 (math.Abs $diff) }} kg</dd>
+          </div>
+        {{ end }}
+      </dl>
+      {{ if gt (len .) 1 }}
+        <figure class="chart-box" tabindex="0" role="img" aria-label="Kilo grafiği. Değerler aşağıdaki tabloda." data-rows="{{ . | jsonify }}"></figure>
+        {{ $js := resources.Get "js/kilo.js" | minify | fingerprint }}
+        <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+      {{ end }}
+      <details class="chart-table">
+        <summary>Bütün kayıtlar</summary>
+        <table>
+          <thead><tr><th scope="col">Gün</th><th scope="col">Kilo</th></tr></thead>
+          <tbody>
+            {{ range sort . "day" "desc" }}
+              <tr><td>{{ time.Format "2 January 2006" .day }}</td><td>{{ lang.FormatNumber 1 .kg }} kg</td></tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </details>
+    {{ else }}
+      <p class="diary-empty">Henüz kayıt yok.</p>
+    {{ end }}
+  </div>
+{{ end }}
