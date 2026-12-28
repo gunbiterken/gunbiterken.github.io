@@ -5,37 +5,8 @@ weight = 1
 
 [[main]]
 name = "Durum"
+url = "/durum/"
 weight = 2
-
-[[main]]
-parent = "Durum"
-name = "Kilo"
-url = "/kilo/"
-weight = 1
-
-[[main]]
-parent = "Durum"
-name = "Spor"
-url = "/spor/"
-weight = 2
-
-[[main]]
-parent = "Durum"
-name = "Satranç"
-url = "/satranc/"
-weight = 3
-
-[[main]]
-parent = "Durum"
-name = "Hollandaca"
-url = "/hollandaca/"
-weight = 4
-
-[[main]]
-parent = "Durum"
-name = "Yapay Zeka"
-url = "/yapay-zeka/"
-weight = 5
 
 [[main]]
 name = "Hakkında"

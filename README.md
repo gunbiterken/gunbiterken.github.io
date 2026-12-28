@@ -24,26 +24,28 @@ Bugün...
 
 Bitmemiş bir yazıya `draft: true` satırını eklersen sitede çıkmaz. Repo herkese açıksa dosyanın kendisi GitHub'da yine görünür.
 
-## Kilo
+## Durum
 
-`data/kilo.json` dosyasına her gün bir satır ekle. Grafik `/kilo/` sayfasında kendiliğinden güncellenir.
+`/durum/` sayfasında kilo çizgi grafikle, saatler konulara göre üst üste binen tek "Çalışma" grafiğiyle gösterilir. Her gün ilgili dosyaya bir satır ekle:
+
+| Konu | Dosya | Değer |
+|---|---|---|
+| Kilo | `data/kilo.json` | kilogram |
+| Spor | `data/spor.json` | saat |
+| Satranç | `data/satranc.json` | saat |
+| Hollandaca | `data/hollandaca.json` | saat |
+| Yapay Zeka | `data/yapay-zeka.json` | saat |
 
 ```json
 {
-  "2026-12-28": 78.4,
-  "2026-12-29": 78.1
+  "2026-12-28": 1.5,
+  "2026-12-29": 2
 }
 ```
 
 Ondalık için nokta kullan. Son satır dışında her satırın sonunda virgül olmalı.
 
-## Spor, Satranç, Hollandaca, Yapay Zeka
-
-O gün kaç saat yaptığını sayfanın dosyasına ekle: `data/spor.json`, `data/satranc.json`, `data/hollandaca.json` veya `data/yapay-zeka.json`. Örnek satır: `"2026-12-28": 1.5`. Biçim kilo dosyasıyla aynıdır.
-
-İlk grafik ayın günlerini, ikincisi yılın aylarını gösterir; oklarla önceki ay ve yıllara geçilir.
-
-Aynı grafikle yeni bir sayfa için `content/` içindeki dosyanın başına `layout: "saat"` ve `veri: "dosya-adi"` yaz, sonra `data/dosya-adi.json` dosyasını oluştur.
+Yeni bir saat konusu için `data/` içinde dosyasını oluştur ve `content/durum.md` dosyasındaki `konular` listesine adı ve renkleriyle ekle.
 
 ## Önizleme
 
