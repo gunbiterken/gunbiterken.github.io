@@ -1,0 +1,9 @@
+{{/* Overrides the images module's logo: site icon followed by the site name */}}
+<span class="brand">
+  {{ with resources.Get site.Params.favicon }}
+    {{ with .Resize "96x96" }}
+      <img src="{{ .RelPermalink }}" alt="" width="28" height="28" />
+    {{ end }}
+  {{ end }}
+  {{ site.Params.logo_text }}
+</span>

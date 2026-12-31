@@ -20,6 +20,11 @@
   max-width: 44rem !important;
   padding-inline: 1rem !important;
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
 .diary-empty {
   color: var(--ink-soft);
 }
