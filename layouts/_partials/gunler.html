@@ -1,0 +1,40 @@
+{{/*
+  Reads data/<dosya>.json ([{ "tarih": "2026-12-31", "uyku": 7.5, ... }, ...]), checks it and returns
+  { day, values } rows sorted by day. alanlar maps each allowed field to its largest value.
+  null means not recorded. With sifirBos, a day holding only zeros counts as not filled in yet.
+*/}}
+{{ $file := printf "data/%s.json" .dosya }}
+{{ $fields := .alanlar }}
+{{ $names := slice }}
+{{ range $name, $_ := $fields }}{{ $names = $names | append $name }}{{ end }}
+{{ $zeroIsEmpty := .sifirBos | default false }}
+{{ $seen := slice }}
+{{ $rows := slice }}
+{{ range $entry := index hugo.Data .dosya | default slice }}
+  {{ $day := $entry.tarih | default "" | string }}
+  {{ if not (findRE `^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$` $day) }}
+    {{ errorf "%s: tarih YYYY-AA-GG biçiminde olmalı, %q yazılmış" $file $day }}
+  {{ else if in $seen $day }}
+    {{ errorf "%s: %s iki kez yazılmış, tek satırda birleştir" $file $day }}
+  {{ else }}
+    {{ $seen = $seen | append $day }}
+    {{ $values := dict }}
+    {{ $filled := false }}
+    {{ range $name, $value := $entry }}
+      {{ if eq $name "tarih" }}
+      {{ else if not (in $names $name) }}
+        {{ errorf "%s: %s için %q diye bir alan yok, olanlar: %s" $file $day $name (delimit $names ", ") }}
+      {{ else if eq $value nil }}
+      {{ else if not (in (slice "float64" "int" "int64") (printf "%T" $value)) }}
+        {{ errorf "%s: %s, %s için sayı tırnaksız ve noktalı yazılmalı, örneğin 1.5" $file $day $name }}
+      {{ else if or (lt $value 0) (gt $value (index $fields $name)) }}
+        {{ errorf "%s: %s, %s için sayı 0 ile %v arasında olmalı, %v yazılmış" $file $day $name (index $fields $name) $value }}
+      {{ else }}
+        {{ $values = merge $values (dict $name (float $value)) }}
+        {{ if or (gt $value 0) (not $zeroIsEmpty) }}{{ $filled = true }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if $filled }}{{ $rows = $rows | append (dict "day" $day "values" $values) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return sort $rows "day" }}

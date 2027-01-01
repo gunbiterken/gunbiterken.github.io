@@ -31,6 +31,7 @@
       "script",
       "section",
       "span",
+      "strong",
       "summary",
       "svg",
       "table",
@@ -58,6 +59,7 @@
       "border-r",
       "brand",
       "chart-box",
+      "charts",
       "container",
       "content",
       "cursor-pointer",
@@ -116,6 +118,8 @@
       "navbar-brand",
       "navbar-nav",
       "newer",
+      "no-axis",
+      "no-rows",
       "older",
       "opacity-0",
       "opacity-100",
@@ -126,6 +130,9 @@
       "pb-6",
       "pr-5",
       "py-[2.5px]",
+      "range-nav",
+      "range-next",
+      "range-prev",
       "rows",
       "search-icon",
       "search-modal",
@@ -142,6 +149,7 @@
       "sm:bg-red-200",
       "sm:block",
       "sm:hidden",
+      "small",
       "sr-only",
       "status",
       "sticky",
@@ -154,6 +162,7 @@
       "top-0",
       "top-1/2",
       "topic",
+      "topic-part",
       "topic-sum",
       "topic-year",
       "topic-year-sum",
@@ -176,7 +185,8 @@
       "nav-toggle",
       "search-modal-input",
       "show-button",
-      "theme-switcher"
+      "theme-switcher",
+      "zaman"
     ]
   }
 }

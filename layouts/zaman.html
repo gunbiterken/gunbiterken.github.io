@@ -1,0 +1,70 @@
+{{ define "main" }}
+  {{ $konular := .Params.konular }}
+  {{ $fields := dict }}
+  {{ range $konular }}{{ $fields = merge $fields (dict .veri 24) }}{{ end }}
+  {{ $days := partial "gunler.html" (dict "dosya" "zaman" "alanlar" $fields "sifirBos" true) }}
+  {{/* The lost hours of each day: what is left of 24 after everything entered. */}}
+  {{ $kayip := .Params.kayip }}
+  {{ $lost := dict }}
+  {{ $lostRows := slice }}
+  {{ range $row := $days }}
+    {{ $sum := 0.0 }}
+    {{ range $row.values }}{{ $sum = add $sum . }}{{ end }}
+    {{ $rest := div (math.Round (mul (sub 24.0 $sum) 100)) 100.0 }}
+    {{ if lt $rest 0 }}
+      {{ errorf "data/zaman.json: %s için saatlerin toplamı 24'ü geçiyor, %v yazılmış" $row.day $sum }}
+    {{ end }}
+    {{ $lost = merge $lost (dict $row.day $rest) }}
+    {{ $lostRows = $lostRows | append (dict "day" $row.day "value" $rest) }}
+  {{ end }}
+  {{ $topics := slice }}
+  {{ range $konu := $konular }}
+    {{ $rows := slice }}
+    {{ range $days }}
+      {{ $v := index .values $konu.veri }}
+      {{ if ne $v nil }}{{ $rows = $rows | append (dict "day" .day "value" $v) }}{{ end }}
+    {{ end }}
+    {{ $topics = $topics | append (dict "ad" .ad "renk" .renk "rows" $rows) }}
+  {{ end }}
+  {{ $topics = $topics | append (dict "ad" $kayip.ad "renk" $kayip.renk "rows" $lostRows "kayip" true) }}
+  <div class="diary charts">
+    {{ if $days }}
+      {{ partial "grafik-aralik.html" . }}
+    {{ else }}
+      {{ partial "page-header.html" . }}
+    {{ end }}
+
+    <section class="topic" id="zaman" data-topics="{{ $topics | jsonify }}">
+      <h2>Zaman <span class="topic-sum" aria-live="polite"></span></h2>
+      {{ with $days }}
+        <div class="keys" role="group" aria-label="Tek konuyu göster"></div>
+        <figure class="chart-box" tabindex="0" role="img" aria-label="Zaman, 30 günlük grafik. Değerler kayıt tablosunda."></figure>
+        <h3 class="topic-part">Kayıtlar</h3>
+        <p class="diary-empty no-rows" hidden>Bu 30 günde kayıt yok.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Gün</th>{{ range $konular }}<th scope="col">{{ .ad }}</th>{{ end }}<th scope="col">{{ $kayip.ad }}</th></tr>
+            </thead>
+            <tbody>
+              {{ range $row := sort . "day" "desc" }}
+                <tr data-day="{{ $row.day }}">
+                  <td>{{ time.Format "2 Jan 2006" $row.day }}</td>
+                  {{ range $konular }}
+                    {{ $v := index $row.values .veri }}
+                    <td>{{ if ne $v nil }}{{ partial "sayi.html" $v }}{{ else }}–{{ end }}</td>
+                  {{ end }}
+                  <td>{{ partial "sayi.html" (index $lost $row.day) }}</td>
+                </tr>
+              {{ end }}
+            </tbody>
+          </table>
+        </div>
+      {{ else }}
+        <p class="diary-empty">Henüz kayıt yok.</p>
+      {{ end }}
+    </section>
+
+    {{ if $days }}{{ partial "grafik-script.html" . }}{{ end }}
+  </div>
+{{ end }}

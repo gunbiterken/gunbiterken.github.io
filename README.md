@@ -24,28 +24,39 @@ Bugün...
 
 Bitmemiş bir yazıya `draft: true` satırını eklersen sitede çıkmaz. Repo herkese açıksa dosyanın kendisi GitHub'da yine görünür.
 
-## Durum
+## Diyet ve Zaman
 
-`/durum/` sayfasında kilo çizgi grafikle, saatler konulara göre üst üste binen tek "Çalışma" grafiğiyle gösterilir. Her gün ilgili dosyaya bir satır ekle:
+`/diyet/` sayfası kilo, diyet ve açlığı, `/zaman/` sayfası konulara ayrılan saatleri gösterir. Grafikler bugüne kadarki 30 günü kapsar, oklarla 30'ar gün geri gidilir.
 
-| Konu | Dosya | Değer |
-|---|---|---|
-| Kilo | `data/kilo.json` | kilogram |
-| Spor | `data/spor.json` | saat |
-| Satranç | `data/satranc.json` | saat |
-| Hollandaca | `data/hollandaca.json` | saat |
-| Yapay Zeka | `data/yapay-zeka.json` | saat |
+Kilo, diyet ve açlık `data/diyet.json` dosyasında, her gün tek satırdır. Günler önceden `null` ile açılır; günü gelince `null` yerine sayıyı yaz:
 
 ```json
-{
-  "2026-12-28": 1.5,
-  "2026-12-29": 2
-}
+[
+  { "tarih": "2027-01-01", "kilo": 99.5, "diyet": 80, "açlık": 16 },
+  { "tarih": "2027-01-02", "kilo": null, "diyet": null, "açlık": null }
+]
 ```
+
+- `kilo`: kilogram.
+- `diyet`: diyete 100 üzerinden ne kadar uyuldu. `0` hiç uyulmadı demektir, girilmemiş gün `null` kalır.
+- `açlık`: o gün biten en uzun açlığın saati.
+
+Saatler `data/zaman.json` dosyasında, her gün tek satırdır. Ayın günleri önceden `0` ile açılır; günü gelince o satırdaki sayıları değiştir:
+
+```json
+[
+  { "tarih": "2027-01-01", "spor": 1.5, "hollandaca": 1, "gelişim": 1, "satranç": 0.5, "iş": 8, "uyku": 7, "günlük işler": 2 },
+  { "tarih": "2027-01-02", "spor": 0, "hollandaca": 0, "gelişim": 0, "satranç": 0, "iş": 0, "uyku": 0, "günlük işler": 0 }
+]
+```
+
+Bütün değerleri `0` olan gün henüz girilmemiş sayılır ve sitede görünmez. En az bir değer girilince diğer sıfırlar "yapılmadı" anlamına gelir.
+
+"Kayıp" dosyaya yazılmaz: 24 saatten o gün girilenler çıkarılarak hesaplanır. Bir günün toplamı 24'ü geçemez.
 
 Ondalık için nokta kullan. Son satır dışında her satırın sonunda virgül olmalı.
 
-Yeni bir saat konusu için `data/` içinde dosyasını oluştur ve `content/durum.md` dosyasındaki `konular` listesine adı ve renkleriyle ekle.
+Yeni bir konu için `content/zaman.md` dosyasındaki `konular` listesine adını, `veri` adını ve renklerini ekle, sonra saatleri o `veri` adıyla yaz.
 
 ## Önizleme
 

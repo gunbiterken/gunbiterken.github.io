@@ -4,14 +4,19 @@ url = "/yazilar/"
 weight = 1
 
 [[main]]
-name = "Durum"
-url = "/durum/"
+name = "Diyet"
+url = "/diyet/"
 weight = 2
+
+[[main]]
+name = "Zaman"
+url = "/zaman/"
+weight = 3
 
 [[main]]
 name = "Hakkında"
 url = "/hakkinda/"
-weight = 3
+weight = 4
 
 [[footer]]
 name = "Etiketler"

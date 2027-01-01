@@ -184,30 +184,47 @@
   display: none;
 }
 
-/* Status page */
+/* Diet and time pages: range, headings, records */
 :root {
   --kilo: #d32f2f;
 }
 .dark {
   --kilo: #f05252;
 }
-/* Topic colors come from content/durum.md, one for each mode */
+/* Topic colors come from content/zaman.md, one for each mode */
 .tint {
   --tint: var(--light);
 }
 .dark .tint {
   --tint: var(--dark);
 }
-.month-nav {
+.charts {
+  padding-top: 1rem;
+}
+.range-nav {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.month-nav h2 {
+.range-nav p {
   flex: 1;
-  font-size: 1.5rem;
+  color: var(--ink-soft);
 }
-.month-nav button {
+.range-nav strong {
+  margin-right: 0.25rem;
+  color: var(--ink);
+}
+.range-nav strong:empty {
+  display: none;
+}
+.range-nav span {
+  display: inline-block;
+}
+.range-nav + .topic {
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+}
+.range-nav button {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--line);
@@ -215,7 +232,7 @@
   color: var(--ink);
   cursor: pointer;
 }
-.month-nav button:disabled {
+.range-nav button:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -240,36 +257,52 @@
   font-family: var(--font-primary);
   font-weight: 400;
 }
-.topic summary {
-  width: fit-content;
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-  cursor: pointer;
+.topic .topic-part {
+  margin-top: 2.5rem;
 }
-.topic summary:hover {
-  color: var(--ink);
+.table-scroll {
+  overflow-x: auto;
 }
 .topic table {
   width: 100%;
-  margin-top: 1rem;
-  text-align: left;
   font-variant-numeric: tabular-nums;
 }
 .topic :is(th, td) {
-  padding: 0.5rem 0;
+  padding: 0.5rem 0 0.5rem 0.75rem;
   border-bottom: 1px solid var(--line);
-}
-.topic :is(th, td):last-child {
   text-align: right;
+}
+.topic :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.topic th {
+  vertical-align: bottom;
+}
+.topic td {
+  white-space: nowrap;
+}
+#zaman td:last-child {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Charts */
 .chart-box {
   position: relative;
-  height: 210px;
+  height: 224px;
 }
-#calisma .chart-box {
-  height: 260px;
+#zaman .chart-box {
+  height: 274px;
+}
+.chart-box.small {
+  height: 134px;
+}
+.chart-box.no-axis {
+  height: 192px;
+}
+.chart-box.small.no-axis {
+  height: 102px;
 }
 .chart-box svg {
   display: block;
@@ -321,6 +354,14 @@
 .dark .chart-tip {
   background: var(--color-darkmode-body);
 }
+.chart-tip strong {
+  display: block;
+  color: var(--ink);
+}
+.chart-tip span {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
 .chart-tip > span {
   display: block;
 }
@@ -365,28 +406,4 @@
 }
 .filtered .key[aria-pressed="false"] {
   opacity: 0.55;
-}
-.table-scroll {
-  overflow-x: auto;
-}
-#calisma :is(th, td) {
-  padding-left: 0.75rem;
-  text-align: right;
-}
-#calisma :is(th, td):first-child {
-  padding-left: 0;
-  text-align: left;
-  white-space: nowrap;
-}
-#calisma td:last-child {
-  color: var(--ink);
-  font-weight: 600;
-}
-.chart-tip strong {
-  display: block;
-  color: var(--ink);
-}
-.chart-tip span {
-  color: var(--ink-soft);
-  font-size: 0.875rem;
 }
