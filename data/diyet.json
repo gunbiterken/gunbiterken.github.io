@@ -3,7 +3,7 @@
   { "tarih": "2026-12-29", "kilo": 100, "diyet": 20, "açlık": 12 },
   { "tarih": "2026-12-30", "kilo": 100, "diyet": 20, "açlık": 12 },
   { "tarih": "2026-12-31", "kilo": 100, "diyet": 20, "açlık": 12 },
-  { "tarih": "2027-01-01", "kilo": 99.75, "diyet": 100, "açlık": null },
+  { "tarih": "2027-01-01", "kilo": 99.75, "diyet": 100, "açlık": 22 },
   { "tarih": "2027-01-02", "kilo": null, "diyet": null, "açlık": null },
   { "tarih": "2027-01-03", "kilo": null, "diyet": null, "açlık": null },
   { "tarih": "2027-01-04", "kilo": null, "diyet": null, "açlık": null },
