@@ -1,6 +1,6 @@
 ---
 title: 'Kilo Vermenin Zorlukları'
-date: 2027-01-02T20:21:00+01:00
+date: 2027-01-02T19:21:00+01:00
 tags: []
 ---
 
